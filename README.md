@@ -55,7 +55,7 @@ pip install numpy scipy pandas h5py zarr tqdm psutil
 
 Without an NVIDIA GPU, use the CPU PyTorch build (`--index-url https://download.pytorch.org/whl/cpu`); sorting still works but takes far longer. The three environments occupy roughly 16 GB.
 
-The application's own Python dependencies — needed only when running from source or rebuilding a package, and already embedded in the released binaries — are listed in **[docs/environment-setup.md](docs/environment-setup.md)**, together with exact pinned versions, the feature → dependency map and recommended hardware.
+The application's own GUI stack is embedded in the released binaries and is only needed when rebuilding a package — the exact package list is at the end of section 2.2. Pinned versions, the feature → dependency map and recommended hardware are in **[docs/environment-setup.md](docs/environment-setup.md)**.
 
 **Vendor compression libraries (proprietary — not redistributed).** The Maxwell (`.h5`) and MCS converters need the vendor's HDF5 compression filter. For Maxwell data `spikeinterface` can fetch it at runtime (`auto_install_maxwell_hdf5_compression_plugin()`), which the converter tries first; otherwise place the vendor-supplied `compression.dll` / `libcompression.so` / `libcompression.dylib` under `util/maxwell_plugins/<Windows|Linux|MacOS>/`. These binaries are not part of this repository or its packages and must be obtained under the vendor's license. That directory is `.gitignore`d — never commit them.
 
