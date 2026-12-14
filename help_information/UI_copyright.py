@@ -91,13 +91,22 @@ class Ui_Copyright(QWidget):
         card_vbox.addWidget(app_name)
         
         # 版本号
-        version_label = QLabel("多通道神经电生理离线分析平台 | V2.16.0")
+        version_label = QLabel("多通道神经电生理离线分析平台 | V2.16.4")
         version_label.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         version_label.setStyleSheet(
             "font-size: 9pt; color: #a0aec0; margin: 0 0 20px 0;"
         )
         version_label.setWordWrap(True)
         card_vbox.addWidget(version_label)
+
+        # 开发团队
+        team_label = QLabel(tr("Developed by: Brain-on-Chip team (BGI Group)"))
+        team_label.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
+        team_label.setStyleSheet(
+            "font-size: 10pt; color: #2d3748; margin: 0 0 18px 0;"
+        )
+        team_label.setWordWrap(True)
+        card_vbox.addWidget(team_label)
         
         # 分隔线
         separator = QFrame()

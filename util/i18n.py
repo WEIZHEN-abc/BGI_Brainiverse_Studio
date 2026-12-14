@@ -174,7 +174,7 @@ _PAIRS = [
     ('Copyright', '版权信息'),
     ('Create New Project', '创建新项目'),
     ('Open Existing Project', '打开已有项目'),
-    ('Multi-Channel Neurophysiology Offline Analysis Platform | V2.16.0', '多通道神经电生理离线分析平台 | V2.16.0'),
+    ('Multi-Channel Neurophysiology Offline Analysis Platform | V2.16.4', '多通道神经电生理离线分析平台 | V2.16.4'),
     ('Raw Data', '原始数据'),
     ('Data Preview', '数据预览'),
     ('Spike Sorting', '尖峰分类'),
@@ -242,7 +242,7 @@ _PAIRS = [
     ('Raw data file does not exist: {}. Please check whether the data has been moved, or manually edit dat_path in {}/params.py.', '原始数据文件不存在: {} 请检查数据是否已迁移，或手动修改 {}/params.py 中的 dat_path。'),
     ('e.g.: Exp_202311_S1', '例如：Exp_202311_S1'),
     ('About This Software', '关于本软件'),
-    ('Developed by: BGI Life Science Research Institute, BoC-Lab', '开发机构：华大生命科学研究院 BoC-Lab 实验室'),
+    ('Developed by: Brain-on-Chip team (BGI Group)', '开发机构：华大智惠脑团队（华大集团旗下）'),
     # ===== 启动窗口 / 新建项目 / 打开项目 =====
     ('+ Add Input Data', '+ 添加输入数据'),
     ('Browse', '浏览'),

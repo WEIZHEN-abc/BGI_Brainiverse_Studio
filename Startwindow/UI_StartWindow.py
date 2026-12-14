@@ -262,7 +262,7 @@ class Ui_MainWindow(QMainWindow):
         content_vbox.addSpacing(6)
 
         # subtitle
-        self.subtitle_label = QtWidgets.QLabel("多通道神经电生理离线分析平台  |  V2.16.0")
+        self.subtitle_label = QtWidgets.QLabel("多通道神经电生理离线分析平台  |  V2.16.4")
         self.subtitle_label.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         self.subtitle_label.setStyleSheet(
             "font-size: 10pt; color: #888888; background: transparent;"
