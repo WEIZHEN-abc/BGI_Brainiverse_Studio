@@ -55,13 +55,24 @@ pip install numpy scipy pandas h5py zarr tqdm psutil
 
 Without an NVIDIA GPU, use the CPU PyTorch build (`--index-url https://download.pytorch.org/whl/cpu`); sorting still works but takes far longer. The three environments occupy roughly 16 GB.
 
-The application's own GUI stack is embedded in the released binaries and is only needed when rebuilding a package — the exact package list is at the end of section 2.2. Pinned versions, the feature → dependency map and recommended hardware are in **[docs/environment-setup.md](docs/environment-setup.md)**.
+The application's own GUI stack is embedded in the released binaries and is only needed when rebuilding a package (section 2.2). Pinned versions, the feature → dependency map and recommended hardware are in **[docs/environment-setup.md](docs/environment-setup.md)**.
 
 **Vendor compression libraries (proprietary — not redistributed).** The Maxwell (`.h5`) and MCS converters need the vendor's HDF5 compression filter. For Maxwell data `spikeinterface` can fetch it at runtime (`auto_install_maxwell_hdf5_compression_plugin()`), which the converter tries first; otherwise place the vendor-supplied `compression.dll` / `libcompression.so` / `libcompression.dylib` under `util/maxwell_plugins/<Windows|Linux|MacOS>/`. These binaries are not part of this repository or its packages and must be obtained under the vendor's license. That directory is `.gitignore`d — never commit them.
 
 ### 2.2 Build a standalone package (`.spec`)
 
-Build with the spec for your platform, from an environment that carries the GUI stack and PyInstaller:
+Building needs its own environment: PyInstaller only freezes the packages installed in the environment it runs in, so the GUI stack has to sit next to it. Create it with Python 3.10 and the pinned versions the release is tested against — an unpinned install pulls newer `numpy` / `spikeinterface` and produces a different bundle:
+
+```bash
+conda create -n boc-build python=3.10 -y
+conda activate boc-build
+pip install pyinstaller==6.21.0 \
+    numpy==2.2.6 scipy==1.15.3 h5py==3.16.0 PySide6==6.11.1 \
+    spikeinterface==0.104.8 probeinterface==0.3.2 neo==0.14.5 \
+    quantities==0.16.4 elephant==1.2.1 pynwb==4.0.0 hdmf==6.1.0
+```
+
+Then build with the spec for your platform:
 
 | Platform | Spec file |
 |---|---|
@@ -69,8 +80,6 @@ Build with the spec for your platform, from an environment that carries the GUI 
 | Linux | `brainiverse_linux.spec` |
 
 ```bash
-pip install pyinstaller==6.21.0
-
 python -m PyInstaller --noconfirm --clean \
     --distpath dist --workpath build brainiverse.spec        # Windows
 python -m PyInstaller --noconfirm --clean \
@@ -79,7 +88,7 @@ python -m PyInstaller --noconfirm --clean \
 
 The result is a *onedir* bundle in `dist/brainiverse/` (≈470 MB, ~2600 files): an `onedir` package keeps Qt and the other shared libraries replaceable, as the LGPL requires, and starts faster than a one-file build.
 
-The build environment itself only needs the GUI stack — `numpy scipy h5py PySide6 spikeinterface probeinterface neo quantities elephant pynwb hdmf`. The three external conda environments are **not** frozen into the package: a packaged build still calls `kilosort` / `phy2` / `neuroconv` on the target machine, so install them there too (section 2.1). Absolute paths inside the spec (conda interpreter, icon and data trees) may need adjusting to your machine.
+The build environment is deliberately kept to that stack: the three external conda environments are **not** frozen into the package — a packaged build still calls `kilosort` / `phy2` / `neuroconv` on the target machine, so install them there too (section 2.1). Absolute paths inside the spec (conda interpreter, icon and data trees) may need adjusting to your machine.
 
 ## 3. Usage
 
