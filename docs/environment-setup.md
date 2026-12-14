@@ -69,6 +69,17 @@ pip install numpy scipy pandas h5py zarr tqdm psutil
 | Phy manual curation | `phy2` |
 | NWB export | `neuroconv` |
 
+## Maxwell / MCS compression plugins (proprietary — not redistributed)
+
+The MaxWell (`.h5`) and MCS converters need the vendor's HDF5 compression filter. It is **not**
+part of this repository and is **not** bundled in the binary packages:
+
+- **Automatic** — for MaxWell data, `spikeinterface` can fetch the official plugin at runtime
+  (`auto_install_maxwell_hdf5_compression_plugin()`); the converter calls this first.
+- **Manual** — place the vendor-supplied library under `util/maxwell_plugins/<Windows|Linux|MacOS>/`:
+  `compression.dll` (Windows), `libcompression.so` (Linux), `libcompression.dylib` (macOS).
+  That directory is `.gitignore`d — the binaries must never be committed.
+
 ## Hardware requirements
 
 | Item | Minimum | Recommended |

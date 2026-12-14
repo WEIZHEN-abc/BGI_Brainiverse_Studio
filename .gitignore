@@ -13,6 +13,14 @@ dist/
 *.spec.bak
 _onnx*
 
+# --- Vendor binaries (proprietary, must NOT be redistributed) ---
+# MaxWell / MCS HDF5 compression filters are obtained per-user from the vendor;
+# the converters auto-install or expect them locally. Never commit these.
+util/maxwell_plugins/
+compression.dll
+libcompression.so
+libcompression.dylib
+
 # --- Runtime output / temp ---
 *.log
 tmp/
