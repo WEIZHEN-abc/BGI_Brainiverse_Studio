@@ -1,0 +1,161 @@
+# ==========================================================
+# conversion_order.txt（批量数据整合配置）
+# ==========================================================
+# 使用说明：(本程序所有操作均在Ubuntu服务器计算节点上进行)
+# 1) 本文件支持“全局默认参数 + 多个任务块(@BEGIN/@END)”。
+# 2) 注释说明集中在前面；需要你修改的内容集中在文件最后“用户改动区”。
+# 3) 每个任务块必须包含：@PROJECT_NAME + 数据行(绝对路径 + label)。
+#
+# 输出目录规则（按当前脚本）：
+#   <PROJECT_ROOT>/<PROJECT_NAME>/<label>/raw/combined_float32.dat
+#
+
+# -------------------------- Slurm 集群参数（可选） --------------------------
+# 默认在本地运行；如需提交到 Slurm 集群，在全局区域添加 @SCHEDULER=SLURM。
+# 每个 path<TAB>label 行会作为一个独立的 array task。
+#
+# @SCHEDULER
+#   含义：任务调度器类型。
+#   可选：LOCAL(本地运行，默认) / SLURM(提交到 Slurm 集群)
+#   示例：@SCHEDULER=SLURM
+#
+# @SLURM_PARTITION
+#   含义：Slurm 分区（队列）名称。
+#   作用：指定作业运行在哪个计算队列，需提前确认集群可用分区。
+#   示例：@SLURM_PARTITION=sorting
+#
+# @SLURM_CPUS_PER_TASK
+#   含义：每个任务分配的 CPU 核心数。
+#   作用：数据转换属于 CPU 密集型操作，核心数越多并行读取/写入越快。
+#   示例：@SLURM_CPUS_PER_TASK=16
+#
+# @SLURM_MEM
+#   含义：每个任务分配的最大内存。
+#   格式：<数值><单位>，如 16G、32G、128G。
+#   作用：若内存不足会被 OOM Kill，建议根据输入数据大小预留余量。
+#   示例：@SLURM_MEM=32G
+#
+# @SLURM_TIME
+#   含义：每个任务的最大运行时间。
+#   格式：D-HH:MM:SS，如 1-00:00:00 表示 1 天，7-00:00:00 表示 7 天。
+#   作用：超过该时间作业会被 Slurm 强制终止。
+#   示例：@SLURM_TIME=7-00:00:00
+#
+# @SLURM_JOB_NAME
+#   含义：Slurm 作业名称。
+#   作用：在 squeue / sacct 中显示，便于区分不同批次的作业。
+#   示例：@SLURM_JOB_NAME=conv_batch
+#
+# 限制同时运行的 task 数量：
+# @SLURM_ARRAY_LIMIT=4
+#
+# -------------------------- 参数说明（含示例） --------------------------
+# @FORMAT
+#   含义：输入数据格式。
+#   可选：BGI 或 MCS 或 MAXWELL
+#   示例：@FORMAT=BGI
+#
+# @PROJECT_ROOT
+#   含义：输出工程根目录。
+#   示例：@PROJECT_ROOT=/path/to/your/home/Documents/Lab256_processed_data
+#
+# @ALLOW_OVERWRITE
+#   含义：目标文件已存在时是否覆盖。
+#   可选：0(不覆盖，存在则跳过) / 1(覆盖重建)
+#   示例：@ALLOW_OVERWRITE=0
+#
+# @CHUNK_GB
+#   含义：仅 BGI 生效，分块处理大小（GB）。
+#   可选：正数，常用 2~8
+#   示例：@CHUNK_GB=4
+#
+# @FORCE_REGEN_DATA_information
+#   含义：是否强制重写 DATA_information.txt。
+#   可选：0(不重写已有) / 1(强制重写)
+#   示例：@FORCE_REGEN_DATA_information=0
+#
+# @SAMPLING_RATE
+#   含义：期望采样率（Hz，可选）。
+#   作用：若填写，会和每个 Readme.json 的 SamplingRate 做一致性校验。
+#   示例：@SAMPLING_RATE=20000
+#
+# @DATA_TYPE
+#   含义：数据精度。
+#   作用：用于描述数据数据精度
+#   示例：@DATA_TYPE=float32
+#
+
+
+# @PROJECT_NAME（必须，写在每个 @BEGIN/@END 块内）
+#   含义：项目名（输出目录名）。
+#   示例：@PROJECT_NAME=260104_tl_54_196_D1
+#
+# 数据行格式（写在 @BEGIN/@END 内）：
+#   <绝对路径>  <label>
+# 示例：
+#   /path/to/data-nas/.../BOC_20260104183408  control
+#
+# path\tlabel 表头可选；建议保留，增强可读性。
+#
+# -------------------------- 校验规则（BGI） --------------------------
+# 1) 每个源目录必须有 Readme.json，且含 SamplingRate/StartTime/EndTime。
+# 2) 同一任务块内，所有 SamplingRate 必须一致。
+# 3) 任务块中文件顺序必须按 StartTime 递增。
+#
+# ==========================================================
+# 用户改动区（只改下面）
+# ==========================================================
+
+# ---------- 全局默认参数（所有任务块可继承） ----------
+@FORMAT=BGI
+@PROJECT_ROOT=/path/to/your/data
+@ALLOW_OVERWRITE=0
+@CHUNK_GB=4
+@SAMPLING_RATE=20000
+@DATA_TYPE=float32
+# @FORCE_REGEN_DATA_information=0
+
+@SCHEDULER=SLURM
+
+@SLURM_PARTITION=sorting
+@SLURM_CPUS_PER_TASK=16
+@SLURM_MEM=32G
+@SLURM_TIME=7-00:00:00
+@SLURM_JOB_NAME=conv_batch
+
+
+# ---------- 任务 ----------
+@BEGIN
+@PROJECT_NAME=test1
+path	label
+/path/to/your/data/clip—test1/Low           Low 
+/path/to/your/data/clip—test1/Low_after      Low_after
+/path/to/your/data/clip—test1/control       control
+@END
+
+# ---------- 任务 ----------
+@BEGIN
+@PROJECT_NAME=test2
+path	label
+/path/to/your/data/clip—test2/Low           Low 
+/path/to/your/data/clip—test2/Low_after      Low_after
+/path/to/your/data/clip—test2/control       control
+@END
+
+# ---------- 任务 ----------
+@BEGIN
+@PROJECT_NAME=test3
+path	label
+/path/to/your/data/clip—test3/Low           Low 
+/path/to/your/data/clip—test3/Low_after      Low_after
+/path/to/your/data/clip—test3/control       control
+@END
+
+
+# ---------- 新任务模板（复制下面块） ----------
+# @BEGIN
+# @PROJECT_NAME=你的项目名
+# path	label
+# /绝对路径/BOC_xxx control
+# /绝对路径/BOC_xxx treatment
+# @END

@@ -1,0 +1,76 @@
+# ======================== artifact_removal.txt 使用说明 ========================
+#
+# 本文件用于批量电刺激伪迹去除
+#
+# 【数据格式】
+#   - dat文件位于: <标签路径>/raw/combined_float32.dat
+#   - 所有通道数据合并在单个dat文件中
+#   - 数据布局: (n_samples, n_channels)，float32格式
+#   - JSON配置文件位于: <标签路径>/raw/*.json（用于获取通道数）
+#
+# 【全局参数】（仅配置一次，放在"路径"行之前）
+#   - STIM_ARTIFACT_ENABLE：0/1（是否启用伪迹去除）
+#   - SYNC_PATH：【可省略】同步信号的来源目录（原始记录的 Raw 目录或其 sync 子目录）。
+#                 * 一般不用填：数据整合时会在 <标签路径>/raw/bgi_source.json
+#                   里记录原始路径，排序/伪迹去除阶段自动读取。
+#                 * 想临时覆盖时再填（也可用环境变量 BOC_SYNC_PATH）。
+#                 * 程序按 uint32 读、自动识别「0/1 TTL」与「帧计数器」两种形态。
+#                 * combined_float32.dat 里没有同步通道，旧的 SYNC_CHANNEL
+#                   索引指向的是神经电极，已废弃、不再用于取信号。
+#                 * 帧计数器同步（1112 形式）没有逐帧伪迹触发点 → 自动跳过。
+#                 * 实在找不到同步来源时也会跳过置零，不会改数据。
+#   - TIME_PRE_US：伪迹沿之前额外置零时长（微秒），默认80
+#   - TIME_LAG_US：伪迹沿之后额外置零时长（微秒），默认2500
+#   安全约束：单次置零超过 5% 或超过 1000 段会被拒绝执行（写盘前中止）；
+#            置零前自动备份为 <dat>.pre_artifact.bak 并保留。
+#
+# 【路径配置】（在"路径"标题行之后）
+#   - 每行填写一个标签路径（填写到标签名称即可）
+#   - 程序会自动在 <标签路径>/raw/ 下查找数据文件
+#
+# 【格式说明】
+#   - 参数分隔支持: 等号(=) 或 制表符(\t)
+#   - 路径行不能包含等号或制表符前缀
+#   - 以 # 开头的行为注释
+#
+# 【Slurm 集群参数（可选）】
+#   - 默认在本地运行；如需提交到 Slurm，添加 SCHEDULER=SLURM
+#   - 每个路径会作为一个独立的 array task
+#    - SLURM_PARTITION=sorting          # Slurm 分区：指定提交到哪个队列/分区
+#    - SLURM_CPUS_PER_TASK=16           # 每个 task 申请的 CPU 核心数
+#    - SLURM_MEM=32G                    # 每个 task 申请的内存总量
+#    - SLURM_TIME=7-00:00:00            # 每个 task 的最长运行时间（7 天）
+#    - SLURM_JOB_NAME=artifact_batch    # Slurm 作业名称：squeue 中显示的名字
+#    - SLURM_ARRAY_LIMIT=4              # 限制同时运行的 task 数量
+
+
+
+# ======================================================================
+
+STIM_ARTIFACT_ENABLE=1
+# 一般无需配置：程序自动读取 <标签路径>/raw/bgi_source.json 找原始 sync
+# 需要覆盖时再取消注释：
+# SYNC_PATH=/path/to/your/rawdata/1112/BOC_20261111152940/Raw
+TIME_PRE_US=80
+TIME_LAG_US=2500
+
+#SCHEDULER=SLURM
+
+SLURM_PARTITION=sorting
+SLURM_CPUS_PER_TASK=16
+SLURM_MEM=32G
+SLURM_TIME=7-00:00:00
+SLURM_JOB_NAME=artifact_batch
+
+
+
+路径
+/path/to/your/data/test1/Low
+/path/to/your/data/test1/Low_after
+/path/to/your/data/test1/control 
+/path/to/your/data/test2/Low
+/path/to/your/data/test2/Low_after
+/path/to/your/data/test2/control 
+/path/to/your/data/test3/Low
+/path/to/your/data/test3/Low_after
+/path/to/your/data/test3/control 

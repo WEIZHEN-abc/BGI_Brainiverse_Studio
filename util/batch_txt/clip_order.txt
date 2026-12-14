@@ -1,0 +1,45 @@
+# ======================== clip_order.txt 使用说明 ========================
+# 1) 运行“数据切片”前，请先编辑好本文件。
+# 2) 输出目录作为全局参数，仅配置一次。支持以下两种写法之一：
+#    - 输出目录=/your/output/path
+#    - OUTPUT_DIR=/your/output/path
+# 3) 任务行固定5列：路径<TAB>开始时间<TAB>结束时间<TAB>标签<TAB>工程名
+# 4) 每列之间可使用一个或多个制表符（Tab）。
+# 5) 时间格式示例：245s、245.5s
+# 6) 输出结构：<输出目录>/<工程名>/<标签>/Raw/...
+# 7) 每个通道输出文件名格式：<通道目录名>_0.dat
+# 8) Slurm 集群参数（可选）：
+#    - 默认本地运行；如需 Slurm，添加 SCHEDULER=SLURM
+#    - 每条任务行会作为一个独立的 array task
+#    - SLURM_PARTITION=sorting      # Slurm 分区：指定提交到哪个队列/分区
+#    - SLURM_CPUS_PER_TASK=16       # 每个 task 申请的 CPU 核心数
+#    - SLURM_MEM=16G                # 每个 task 申请的内存总量
+#    - SLURM_TIME=7-00:00:00        # 每个 task 的最长运行时间（7 天）
+#    - SLURM_JOB_NAME=clip_batch    # Slurm 作业名称：squeue 中显示的名字
+#    - SLURM_ARRAY_LIMIT=4          # 限制同时运行的 task 数量
+
+
+# ======================================================================
+
+输出目录=/path/to/your/data
+
+SCHEDULER=SLURM
+
+SLURM_PARTITION=sorting
+SLURM_CPUS_PER_TASK=16
+SLURM_MEM=32G
+SLURM_TIME=7-00:00:00
+SLURM_JOB_NAME=clip_batch
+
+
+
+路径	开始时间	结束时间	标签	工程名
+/path/to/your/data/test_data_for_BOC/BGI_17G/BOC_20260204151512	1s	200s	Low	clip—test1
+/path/to/your/data/test_data_for_BOC/BGI_17G/BOC_20260204151512	1s	200s	Low_after	clip—test1
+/path/to/your/data/test_data_for_BOC/BGI_17G/BOC_20260204151512	1s	200s	control	clip—test1
+/path/to/your/data/test_data_for_BOC/BGI_17G/BOC_20260204151512	1s	200s	Low	clip—test2
+/path/to/your/data/test_data_for_BOC/BGI_17G/BOC_20260204151512	1s	200s	Low_after	clip—test2
+/path/to/your/data/test_data_for_BOC/BGI_17G/BOC_20260204151512	1s	200s	control	clip—test2
+/path/to/your/data/test_data_for_BOC/BGI_17G/BOC_20260204151512	1s	200s	Low	clip—test3
+/path/to/your/data/test_data_for_BOC/BGI_17G/BOC_20260204151512	1s	200s	Low_after	clip—test3
+/path/to/your/data/test_data_for_BOC/BGI_17G/BOC_20260204151512	1s	200s	control	clip—test3

@@ -1,0 +1,133 @@
+# ==========================================================
+# kilosort_order.txt（批量排序配置）
+# ==========================================================
+# 使用说明：(本程序所有操作均在Ubuntu服务器计算节点上进行)
+# 1) 本文件采用“全局默认参数 + 多任务块(@BEGIN/@END)”。
+# 2) 注释说明集中在前面；需要你修改的内容集中在“用户改动区”。
+# 3) 使用：全局 @PROJECT_ROOT + 每个任务块 @PROJECT_NAME。
+#
+# -------------------------- Slurm 集群参数（可选） --------------------------
+# 默认在本地运行；如需提交到 Slurm 集群，在全局区域添加 @SCHEDULER=SLURM。
+# SINGLE 模式：每个 label 作为一个独立的 array task。
+# MERGED 模式：每个 @BEGIN/@END block 作为一个 array task（因需先合并该 block 下所有 label）。
+#
+# 全局 GPU 型号（所有 block 共用）：
+# @SCHEDULER=SLURM                           # 调度器类型：启用 Slurm 集群调度；去掉行首 # 才生效
+# @SLURM_PARTITION=sorting                   # Slurm 分区：指定提交到哪个队列/分区
+# @SLURM_GPUS=1                              # 每个 array task 申请的 GPU 数量
+# @SLURM_GPU_TYPE=nvidia_rtx_a6000           # GPU 型号：会生成 --gres=gpu:a100:1；与 SLURM_GPUS 组合使用
+# @SLURM_MEM=32G                             # 每个 task 申请的内存总量
+# @SLURM_TIME=7-00:00:00                     # 每个 task 的最长运行时间（7 天）
+# @SLURM_CPUS_PER_TASK=16                    # 每个 task 申请的 CPU 核心数；Kilosort 预处理和数据拷贝会用到
+# @SLURM_JOB_NAME=kilosort                   # Slurm 作业名称：squeue 中显示的名字
+# @CONDA_ENV=kilosort                        # 运行前自动激活的 conda 环境
+#
+# 按 block 指定不同 GPU 型号（覆盖全局 @SLURM_GPU_TYPE）：
+# @BEGIN
+# @PROJECT_NAME=exp1
+# @SLURM_GPU_TYPE=nvidia_geforce_rtx_4090
+# @END
+#
+# @BEGIN
+# @PROJECT_NAME=exp2
+# @SLURM_GPU_TYPE=nvidia_rtx_a6000
+# @END
+#
+# 限制同时运行的 task 数量（避免占满集群）：
+# @SLURM_ARRAY_LIMIT=2
+#
+# 每个 GPU 同时处理的 label 数量（仅 SINGLE 模式 + Slurm 生效）：
+# @SLURM_LABELS_PER_GPU=N|AUTO
+#   含义：SINGLE 模式下，每个 Slurm array task 在同一块 GPU 上并行处理 N 个 label。
+#   示例：
+#     @SLURM_LABELS_PER_GPU=4        # 手动指定每个 GPU 跑 4 个 label
+#     @SLURM_LABELS_PER_GPU=AUTO     # 根据 GPU 型号和 DATA_FORMAT 自动计算
+#   自动计算标准：BGI/MCS 每个 label 占 8G，MaxWell 每个 label 占 12G。
+#   当前支持自动计算的 GPU：
+#     nvidia_rtx_a6000 -> 48G, nvidia_geforce_rtx_4090 -> 24G,
+#     nvidia_geforce_rtx_4070 -> 12G, nvidia_geforce_rtx_3060 -> 12G
+#   注意：需配合足够的 SLURM_CPUS_PER_TASK 和内存。
+#
+# -------------------------- 参数说明（含示例） --------------------------
+# @PROBE_JSON（必须）
+#   含义：probe JSON 路径，可写在全局或 block 内。
+#   示例：@PROBE_JSON=BGI_16x16_100um.json
+#
+# @MODE
+#   含义：输入模式。
+#   可选：SINGLE / MERGED
+#   SINGLE：读取 <project_dir>/raw/combined_float32.dat
+#   MERGED：按 <project_dir>/README_ORDER.txt 的 label 顺序逐个读取
+#   其中 project_dir = @PROJECT_ROOT/@PROJECT_NAME
+
+# @PROJECT_ROOT（推荐全局设置）
+#   含义：工程根目录，和 @PROJECT_NAME 组合成每个任务目录。
+#   示例：@PROJECT_ROOT=/path/to/.../Lab256_processed_data
+
+# @PROJECT_NAME（推荐每个任务块设置）
+#   含义：工程目录名（不是完整路径）。
+#   示例：@PROJECT_NAME=260104_tl_54_196_D1
+#
+# @GROUP_NAME（可选，建议）
+#   含义：任务组名，最终失败汇总会显示该组名。
+#   示例：@GROUP_NAME=260104_D1
+#
+# @USE_TMPFS / @CLEANUP_TMPFS
+#   含义：是否使用 /dev/shm 加速，以及任务结束后是否清理临时文件。
+#   可选：0 或 1
+#
+# @TMPFS_DIRNAME
+#   含义：tmpfs 根目录名，最终实际目录是：
+#         /dev/shm/<TMPFS_DIRNAME>/<项目名_pid_时间戳>/
+#
+# @IGNORE_CHANNELS
+#   含义：排序时忽略通道（传给 Kilosort 的 bad_channels）。
+#   写法：
+#     1) 逗号分隔：24,25,80
+#     2) 范围写法：30-35
+#     3) 混合写法：24,30-35,80
+#
+#
+# ==========================================================
+# 用户改动区（只改下面）
+# ==========================================================
+
+# ---------- 全局默认参数（所有任务块可继承） ----------
+@PROBE_JSON=BGI_16x16_100um.json
+@PROJECT_ROOT=/path/to/your/home/Documents
+@MODE=SINGLE
+@IGNORE_CHANNELS=
+@DATA_TYPE=float32
+@USE_TMPFS=0
+@CLEANUP_TMPFS=1
+@TMPFS_DIRNAME=kilosort_run
+
+
+#@SCHEDULER=SLURM
+@SLURM_GPU_POOL=nvidia_rtx_a6000:96,nvidia_geforce_rtx_4090:16,nvidia_geforce_rtx_4070:16
+@SLURM_GPU_FALLBACK_ROUNDS=2
+@SLURM_LABELS_PER_GPU=2        # 建议值：SINGLE：2  /  MERGED：1
+
+
+@SLURM_PARTITION=sorting
+@SLURM_GPUS=1
+@SLURM_TIME=7-00:00:00
+@SLURM_MEM=32G
+@CONDA_ENV=kilosort
+@SLURM_JOB_NAME=kilosort
+
+
+# ---------- 任务 ----------
+@BEGIN
+@PROJECT_NAME=test
+@END
+
+
+
+
+# ---------- 新任务模板（复制下面块） ----------
+# @BEGIN
+# @PROJECT_NAME=你的项目名
+# @GROUP_NAME=可选别名（不填则默认等于 PROJECT_NAME）
+# @IGNORE_CHANNELS=24,30-35
+# @END
