@@ -10,7 +10,7 @@ BoC Systems (developed as *brainiverse*) is a standalone, cross-platform (Window
 |---|---|
 | 1 · Data conversion | BGI `.dat` (256-ch), 3Brain BioCAM `.brw`, MCS, Maxwell → unified `combined_*.dat` + probe geometry JSON |
 | 2 · Data display | Raw-trace browser, channel selection and quality inspection |
-| 3 · Spike sorting | Kilosort 2.5 / 3 (CPU or GPU), per-block parameters, batch mode, optional Slurm submission |
+| 3 · Spike sorting | Kilosort 4 (CPU or GPU), per-block parameters, batch mode, optional Slurm submission |
 | 4 · Curation | One-click launch of Phy on Kilosort output |
 | 5 · Post-processing | spikeinterface-based analysis, Elephant plots (firing rate, ISI, CCG, STTC, ASSET, …), NWB export, channel-quality filtering |
 
@@ -34,7 +34,7 @@ python __init__.py
 
 Two parts of the workflow rely on separately installed software and are **not** shipped inside this repository or its binary packages:
 
-- **Spike sorting / curation** — Kilosort, Phy and Neuroconv run in their own conda environments, invoked as subprocesses. Configure the interpreter paths in the sorting settings panel.
+- **Spike sorting / curation / NWB export** — Kilosort 4, Phy and Neuroconv run in their own conda environments (`kilosort`, `phy2`, `neuroconv`), invoked as subprocesses. Step-by-step commands, pinned versions and hardware requirements are in **[docs/environment-setup.md](docs/environment-setup.md)**.
 - **Vendor compression libraries** — the MCS and Maxwell converters require the proprietary `compression.dll` (Windows) / `libcompression.so` (Linux) that ships with the respective vendor acquisition software. Place it as instructed by the converter; it is **not** redistributed here and must be obtained under its own license.
 
 ## Packaging
