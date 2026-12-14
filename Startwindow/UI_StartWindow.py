@@ -237,7 +237,7 @@ class Ui_MainWindow(QMainWindow):
         # logo
         self.logo_label = QtWidgets.QLabel()
         self.logo_label.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
-        logo_path = _pic_path("华大智慧脑.png")
+        logo_path = _pic_path("华大智惠脑.png")
         pix = QtGui.QPixmap(logo_path)
         if not pix.isNull():
             pix = pix.scaled(

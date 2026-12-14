@@ -4,6 +4,8 @@
 
 BoC Systems (developed as *brainiverse*) is a standalone, cross-platform (Windows / Linux) tool for multi-electrode-array and other high-channel-count recordings. It targets retina / neural-tissue datasets recorded with BGI, 3Brain BioCAM, Multi Channel Systems (MCS) and Maxwell platforms, and takes them from raw vendor files to curated, analyzable spike trains.
 
+BoC Systems (*Brain-on-Chip Systems*) is developed by the **Brain-on-Chip team (华大智惠脑) at BGI Group** and released as open source under the MIT License.
+
 ## 1. Introduction
 
 | Tab | Function |
@@ -115,6 +117,19 @@ The batch window drives the same steps from plain-text configuration files, loca
 Templates live in [`util/batch_txt/`](util/batch_txt/); each is a global-parameter header plus `@BEGIN` / `@END` task blocks, so one file describes a whole experiment set. To use the cluster, uncomment `@SCHEDULER=SLURM` and set partition, GPU type, CPU / memory / time limits and `@CONDA_ENV`; each task line becomes an independent array job. The right-hand monitor shows state, progress, elapsed time and job ID per task, with log access and abort-all.
 
 Batch mode stops after sorting — open the resulting project folder in GUI mode for curation, NWB export and plotting.
+
+## Authors
+
+BoC Systems is developed and maintained by the Brain-on-Chip (华大智惠脑) team of
+Shenzhen BGI Lingshu Technology Co., Ltd. (深圳华大灵枢科技有限公司), a BGI Group company:
+
+- Weizhen Cheng (成卫桢)
+- Jianteng Sun (孙健腾)
+- Min Dai (代民)
+
+The software serves the team's 256-channel brain-on-chip / MEA acquisition and analysis pipeline.
+
+The MIT License grants no rights to the BGI name, the 华大智惠脑 name or the project logo, which remain trademarks of BGI Group. Forks and derivative works are welcome, but they are not affiliated with, sponsored by, or endorsed by the team or BGI Group.
 
 ## License
 
