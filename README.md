@@ -123,7 +123,7 @@ Batch mode stops after sorting — open the resulting project folder in GUI mode
 BoC Systems is developed and maintained by the Brain-on-Chip (华大智惠脑) team of
 Shenzhen BGI Lingshu Technology Co., Ltd. (深圳华大灵枢科技有限公司), a BGI Group company:
 
-- Weizhen (卫桢)
+- Zhen Wei (卫桢)
 - Jianteng Sun (孙健腾)
 - Min Dai (代民)
 
