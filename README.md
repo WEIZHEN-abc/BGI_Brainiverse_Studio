@@ -26,9 +26,9 @@ Two parts of the workflow are *not* bundled and are invoked as subprocesses in t
 
 ## 2. Setup
 
-### 2.1 Configure the Python environment
+### 2.1 Install the full environment
 
-**Option A — run from source.** Python 3.10 is recommended:
+Python 3.10 is recommended. Data conversion, display and post-processing run in one environment — install it, then start the application from the repository root:
 
 ```bash
 pip install numpy scipy h5py PySide6 spikeinterface[full] probeinterface \
