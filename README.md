@@ -53,15 +53,21 @@ pip install neuroconv==0.9.3 pynwb==4.0.0 spikeinterface==0.104.8 probeinterface
 pip install numpy scipy pandas h5py zarr tqdm psutil
 ```
 
-Without an NVIDIA GPU, use the CPU PyTorch build (`--index-url https://download.pytorch.org/whl/cpu`); sorting still works but takes far longer. The three environments occupy roughly 16 GB.
-
-The application's own GUI stack is embedded in the released binaries and is only needed when rebuilding a package — the exact package list is at the end of section 2.2. Pinned versions, the feature → dependency map and recommended hardware are in **[docs/environment-setup.md](docs/environment-setup.md)**.
+Without an NVIDIA GPU, use the CPU PyTorch build (`--index-url https://download.pytorch.org/whl/cpu`); sorting still works but takes far longer. The three environments occupy roughly 16 GB. Pinned versions, the feature → dependency map and recommended hardware are in **[docs/environment-setup.md](docs/environment-setup.md)**.
 
 **Vendor compression libraries (proprietary — not redistributed).** The Maxwell (`.h5`) and MCS converters need the vendor's HDF5 compression filter. For Maxwell data `spikeinterface` can fetch it at runtime (`auto_install_maxwell_hdf5_compression_plugin()`), which the converter tries first; otherwise place the vendor-supplied `compression.dll` / `libcompression.so` / `libcompression.dylib` under `util/maxwell_plugins/<Windows|Linux|MacOS>/`. These binaries are not part of this repository or its packages and must be obtained under the vendor's license. That directory is `.gitignore`d — never commit them.
 
 ### 2.2 Build a standalone package (`.spec`)
 
-Build with the spec for your platform, from an environment that carries the GUI stack and PyInstaller:
+Build inside the `kilosort` environment: it already carries the numerical stack and the pinned version of the packages the application shares with the sorter, so a frozen build matches what you ran from source. Add the GUI stack it does not include, plus PyInstaller:
+
+```bash
+conda activate kilosort
+pip install PySide6 h5py pandas elephant pynwb hdmf
+pip install pyinstaller==6.21.0
+```
+
+Then build with the spec for your platform:
 
 | Platform | Spec file |
 |---|---|
@@ -69,8 +75,6 @@ Build with the spec for your platform, from an environment that carries the GUI 
 | Linux | `brainiverse_linux.spec` |
 
 ```bash
-pip install pyinstaller==6.21.0
-
 python -m PyInstaller --noconfirm --clean \
     --distpath dist --workpath build brainiverse.spec        # Windows
 python -m PyInstaller --noconfirm --clean \
@@ -79,7 +83,7 @@ python -m PyInstaller --noconfirm --clean \
 
 The result is a *onedir* bundle in `dist/brainiverse/` (≈470 MB, ~2600 files): an `onedir` package keeps Qt and the other shared libraries replaceable, as the LGPL requires, and starts faster than a one-file build.
 
-The build environment itself only needs the GUI stack — `numpy scipy h5py PySide6 spikeinterface probeinterface neo quantities elephant pynwb hdmf`. The three external conda environments are **not** frozen into the package: a packaged build still calls `kilosort` / `phy2` / `neuroconv` on the target machine, so install them there too (section 2.1). Universe paths inside the spec (conda interpreter, icon and data trees) may need adjusting to your machine.
+The three external conda environments are **not** frozen into the package: a packaged build still calls `kilosort` / `phy2` / `neuroconv` on the target machine, so install them there too (section 2.1). Absolute paths inside the spec (interpreter, icon and data trees) may need adjusting to your machine.
 
 ## 3. Usage
 
