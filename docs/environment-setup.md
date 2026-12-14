@@ -22,7 +22,25 @@ names, point the application at the correct interpreter in its settings.
 Install Miniconda (recommended) or Anaconda, then open a terminal and confirm that `conda` is
 available. If it is not, add the `Scripts` folder of the installation directory to the system `PATH`.
 
-## 2. Create the `kilosort` environment
+## 2. Create the application environment (running from source)
+
+Only needed when running from source or rebuilding a package — the released binaries embed these
+packages. Python 3.10 is recommended:
+
+```bash
+conda create -n brainiverse python=3.10 -y
+conda activate brainiverse
+pip install numpy scipy h5py PySide6 "spikeinterface[full]" probeinterface \
+            neo quantities elephant pynwb hdmf
+```
+
+Start the application from the repository root:
+
+```bash
+python __init__.py
+```
+
+## 3. Create the `kilosort` environment
 
 ```bash
 conda create -n kilosort python=3.10 -y
@@ -39,7 +57,7 @@ Without an NVIDIA GPU, replace the PyTorch line with the CPU build:
 pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
 ```
 
-## 3. Create the `phy2` environment
+## 4. Create the `phy2` environment
 
 ```bash
 conda create -n phy2 python=3.10 -y
@@ -47,7 +65,7 @@ conda activate phy2
 pip install phy==2.0b6 PyQt5 PyQt6 numpy scipy matplotlib
 ```
 
-## 4. Create the `neuroconv` environment
+## 5. Create the `neuroconv` environment
 
 ```bash
 conda create -n neuroconv python=3.10 -y
@@ -65,6 +83,7 @@ pip install numpy scipy pandas h5py zarr tqdm psutil
 |---|---|
 | GUI, data import / format conversion | none (bundled in the executable) |
 | Data visualization, post-processing | none (bundled in the executable) |
+| Running from source / rebuilding a package | application environment (section 2) |
 | Kilosort4 spike sorting | `kilosort` |
 | Phy manual curation | `phy2` |
 | NWB export | `neuroconv` |

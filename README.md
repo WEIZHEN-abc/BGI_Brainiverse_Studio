@@ -26,18 +26,9 @@ Two parts of the workflow are *not* bundled and are invoked as subprocesses in t
 
 ## 2. Setup
 
-### 2.1 Install the full environment
+### 2.1 Create the three workflow environments
 
-Python 3.10 is recommended. Data conversion, display and post-processing run in one environment — install it, then start the application from the repository root:
-
-```bash
-pip install numpy scipy h5py PySide6 spikeinterface[full] probeinterface \
-            neo quantities elephant pynwb hdmf
-
-python __init__.py
-```
-
-This is enough for data conversion, preview and post-processing. Three features additionally call external conda environments by name, so create them on the machine that runs the workflow:
+Spike sorting, manual curation and NWB export are executed as subprocesses in their own conda environments, located by name. A complete workflow therefore needs these three environments on the machine that runs it:
 
 | Feature | Conda environment |
 |---|---|
@@ -62,13 +53,15 @@ pip install neuroconv==0.9.3 pynwb==4.0.0 spikeinterface==0.104.8 probeinterface
 pip install numpy scipy pandas h5py zarr tqdm psutil
 ```
 
-Without an NVIDIA GPU, use the CPU PyTorch build (`--index-url https://download.pytorch.org/whl/cpu`); sorting still works but takes far longer. The three environments occupy roughly 16 GB. Exact pinned versions, the feature → dependency map and recommended hardware are in **[docs/environment-setup.md](docs/environment-setup.md)**.
+Without an NVIDIA GPU, use the CPU PyTorch build (`--index-url https://download.pytorch.org/whl/cpu`); sorting still works but takes far longer. The three environments occupy roughly 16 GB.
+
+The application's own Python dependencies — needed only when running from source or rebuilding a package, and already embedded in the released binaries — are listed in **[docs/environment-setup.md](docs/environment-setup.md)**, together with exact pinned versions, the feature → dependency map and recommended hardware.
 
 **Vendor compression libraries (proprietary — not redistributed).** The Maxwell (`.h5`) and MCS converters need the vendor's HDF5 compression filter. For Maxwell data `spikeinterface` can fetch it at runtime (`auto_install_maxwell_hdf5_compression_plugin()`), which the converter tries first; otherwise place the vendor-supplied `compression.dll` / `libcompression.so` / `libcompression.dylib` under `util/maxwell_plugins/<Windows|Linux|MacOS>/`. These binaries are not part of this repository or its packages and must be obtained under the vendor's license. That directory is `.gitignore`d — never commit them.
 
 ### 2.2 Build a standalone package (`.spec`)
 
-With the environment from section 2.1 in place, install PyInstaller and build with the spec for your platform:
+Build with the spec for your platform, from an environment that carries the GUI stack and PyInstaller:
 
 | Platform | Spec file |
 |---|---|
