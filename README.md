@@ -4,7 +4,7 @@
 
 BoC Systems (developed as *brainiverse*) is a standalone, cross-platform (Windows / Linux) tool for multi-electrode-array and other high-channel-count recordings. It targets retina / neural-tissue datasets recorded with BGI, 3Brain BioCAM, Multi Channel Systems (MCS) and Maxwell platforms, and takes them from raw vendor files to curated, analyzable spike trains.
 
-## Pipeline
+## 1. Introduction
 
 | Tab | Function |
 |---|---|
@@ -16,25 +16,26 @@ BoC Systems (developed as *brainiverse*) is a standalone, cross-platform (Window
 
 Additional features:
 
-- **Batch processing** — configuration is driven by plain `.txt` templates (`util/batch_txt/`) with global parameters and per-block sections; batch workers can also be run headless from the command line.
+- **Two ways to work** — an interactive GUI (create or open a project) and a configuration-file driven batch mode that can also be submitted to a Slurm cluster.
 - **Bilingual interface** — Chinese / English, switchable at runtime.
-- **Bundled builds** — PyInstaller *onedir* packages embed their own Python runtime; no installation required for end users.
+- **Bundled builds** — PyInstaller *onedir* packages embed their own Python runtime; end users install nothing.
 
-## Running from source
+Two parts of the workflow are *not* bundled and are invoked as subprocesses in their own conda environments: Kilosort 4 sorting, Phy curation and NWB export (see section 2.1).
+
+## 2. Setup
+
+### 2.1 Configure the Python environment
+
+**Option A — run from source.** Python 3.10 is recommended:
 
 ```bash
-# Python 3.10 recommended
 pip install numpy scipy h5py PySide6 spikeinterface[full] probeinterface \
             neo quantities elephant pynwb hdmf
 
 python __init__.py
 ```
 
-## Environment setup
-
-The packaged build needs nothing beyond the download — its Python runtime and GUI dependencies are embedded, and data conversion / visualization / post-processing work out of the box.
-
-**Three features** require extra conda environments, invoked as subprocesses. The application looks them up by these exact names:
+This is enough for data conversion, preview and post-processing. Three features additionally call external conda environments by name, so create them on the machine that runs the workflow:
 
 | Feature | Conda environment |
 |---|---|
@@ -42,65 +43,78 @@ The packaged build needs nothing beyond the download — its Python runtime and 
 | Phy manual curation | `phy2` |
 | NWB export | `neuroconv` |
 
-Install Miniconda (or Anaconda) first and make sure `conda` is on the `PATH`, then create the three environments:
-
-### `kilosort` — spike sorting
-
 ```bash
-conda create -n kilosort python=3.10 -y
-conda activate kilosort
+# spike sorting
+conda create -n kilosort python=3.10 -y && conda activate kilosort
 pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu118
-pip install kilosort==4.1.7
-pip install numpy scipy matplotlib natsort tqdm psutil
+pip install kilosort==4.1.7 numpy scipy matplotlib natsort tqdm psutil
 pip install spikeinterface==0.104.8 probeinterface
-```
 
-Without an NVIDIA GPU, replace the PyTorch line with the CPU build:
-`pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu`
-
-### `phy2` — manual curation
-
-```bash
-conda create -n phy2 python=3.10 -y
-conda activate phy2
+# manual curation
+conda create -n phy2 python=3.10 -y && conda activate phy2
 pip install phy==2.0b6 PyQt5 PyQt6 numpy scipy matplotlib
-```
 
-### `neuroconv` — NWB export
-
-```bash
-conda create -n neuroconv python=3.10 -y
-conda activate neuroconv
-pip install neuroconv==0.9.3
-pip install pynwb==4.0.0 spikeinterface==0.104.8 probeinterface neo==0.14.5
+# NWB export
+conda create -n neuroconv python=3.10 -y && conda activate neuroconv
+pip install neuroconv==0.9.3 pynwb==4.0.0 spikeinterface==0.104.8 probeinterface neo==0.14.5
 pip install numpy scipy pandas h5py zarr tqdm psutil
 ```
 
-Notes:
+Without an NVIDIA GPU, use the CPU PyTorch build (`--index-url https://download.pytorch.org/whl/cpu`); sorting still works but takes far longer. The three environments occupy roughly 16 GB. Exact pinned versions, the feature → dependency map and recommended hardware are in **[docs/environment-setup.md](docs/environment-setup.md)**.
 
-- The three environments occupy roughly **16 GB** of disk space.
-- Kilosort 4 runs on CPU but strongly benefits from an NVIDIA GPU; without one, sorting time can grow from minutes to hours.
-- Format conversion and visualization alone need neither a GPU nor any of these environments.
-- Recommended hardware (CPU / RAM / GPU memory) is listed in **[docs/environment-setup.md](docs/environment-setup.md)**.
+**Vendor compression libraries (proprietary — not redistributed).** The Maxwell (`.h5`) and MCS converters need the vendor's HDF5 compression filter. For Maxwell data `spikeinterface` can fetch it at runtime (`auto_install_maxwell_hdf5_compression_plugin()`), which the converter tries first; otherwise place the vendor-supplied `compression.dll` / `libcompression.so` / `libcompression.dylib` under `util/maxwell_plugins/<Windows|Linux|MacOS>/`. These binaries are not part of this repository or its packages and must be obtained under the vendor's license. That directory is `.gitignore`d — never commit them.
 
-### Vendor compression libraries (proprietary — not redistributed)
+### 2.2 Build a standalone package (`.spec`)
 
-The Maxwell (`.h5`) and MCS converters need the vendor's HDF5 compression filter:
+With the environment from section 2.1 in place, install PyInstaller and build with the spec for your platform:
 
-- **Automatic** — for Maxwell data, `spikeinterface` fetches the official plugin at runtime (`auto_install_maxwell_hdf5_compression_plugin()`), which the converter calls first.
-- **Manual** — put the vendor-supplied library under `util/maxwell_plugins/<Windows|Linux|MacOS>/`: `compression.dll` (Windows), `libcompression.so` (Linux), `libcompression.dylib` (macOS).
-
-These binaries are **not** part of this repository or its packaged builds and must be obtained from the vendor under their own license. The directory is `.gitignore`d — never commit them.
-
-## Packaging
-
-- Windows: `brainiverse.spec`
-- Linux: `brainiverse_linux.spec`
+| Platform | Spec file |
+|---|---|
+| Windows | `brainiverse.spec` |
+| Linux | `brainiverse_linux.spec` |
 
 ```bash
+pip install pyinstaller==6.21.0
+
 python -m PyInstaller --noconfirm --clean \
-    --distpath dist --workpath build brainiverse.spec
+    --distpath dist --workpath build brainiverse.spec        # Windows
+python -m PyInstaller --noconfirm --clean \
+    --distpath dist --workpath build brainiverse_linux.spec  # Linux
 ```
+
+The result is a *onedir* bundle in `dist/brainiverse/` (≈470 MB, ~2600 files): an `onedir` package keeps Qt and the other shared libraries replaceable, as the LGPL requires, and starts faster than a one-file build.
+
+The build environment itself only needs the GUI stack — `numpy scipy h5py PySide6 spikeinterface probeinterface neo quantities elephant pynwb hdmf`. The three external conda environments are **not** frozen into the package: a packaged build still calls `kilosort` / `phy2` / `neuroconv` on the target machine, so install them there too (section 2.1). Universe paths inside the spec (conda interpreter, icon and data trees) may need adjusting to your machine.
+
+## 3. Usage
+
+The pipeline is the same in both modes: **convert → (preview) → sort → curate → visualize**.
+Full step-by-step instructions (menu names, parameters, templates) are in **[docs/user-manual.md](docs/user-manual.md)**; a PDF version ships with the binary release.
+
+### 3.1 GUI mode — interactive
+
+Start the application and either **create a new project** (name, raw data folder, output folder) or **open an existing one** (the folder containing `DATA_information.txt`). The five tabs are then walked left to right:
+
+1. **Data conversion** — choose sampling rate, electrode layout and data type (e.g. BGI: 20000 Hz, `BGI_16x16_100um`, `float32`), then *Import data*.
+2. **Data display** — optional trace inspection: map / line mode, raw / band-pass / pre-processed sources, channel grid and time slider.
+3. **Spike sorting** — exclude bad channels, optionally remove stimulation artifacts (pre / post zeroing windows), pick separate or merged mode, tune the MEA-optimised Kilosort parameters if needed, then *Auto sort*.
+4. **Curation** — launch Phy, curate, **save inside Phy**, then tick `good` / `mua` / `noise` / `unsorted` and export the selection to NWB.
+5. **Post-processing** — load the NWB file, select `good` units on the electrode grid and plot: raster, firing-rate bar / line, pairwise correlation, cross-correlogram, hierarchical clustering, firing-rate distribution, ISI, STTC, population heat map.
+
+### 3.2 Batch mode — many projects at once
+
+The batch window drives the same steps from plain-text configuration files, locally or on Slurm. Fill in the path of each file and press the matching button:
+
+| Step | Task | Configuration file | Required |
+|---|---|---|---|
+| 1 | Slice | `clip_order.txt` | optional |
+| 2 | Convert | `conversion_order.txt` | yes |
+| 3 | Artifact removal | `artifact_removal.txt` | optional |
+| 4 | Spike sorting | `kilosort_order.txt` | yes |
+
+Templates live in [`util/batch_txt/`](util/batch_txt/); each is a global-parameter header plus `@BEGIN` / `@END` task blocks, so one file describes a whole experiment set. To use the cluster, uncomment `@SCHEDULER=SLURM` and set partition, GPU type, CPU / memory / time limits and `@CONDA_ENV`; each task line becomes an independent array job. The right-hand monitor shows state, progress, elapsed time and job ID per task, with log access and abort-all.
+
+Batch mode stops after sorting — open the resulting project folder in GUI mode for curation, NWB export and plotting.
 
 ## License
 
