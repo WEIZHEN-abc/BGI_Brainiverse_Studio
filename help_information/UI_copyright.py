@@ -30,7 +30,7 @@ class Ui_Copyright(QWidget):
         
         # 设置窗口背景色
         Copyright.setStyleSheet("background-color: #ffffff;")
-        Copyright.setWindowTitle("BoC Systems - 版权信息")
+        Copyright.setWindowTitle("BGI Brainiverse Studio - 版权信息")
         Copyright.setWindowIcon(QtGui.QIcon(self._pic_path("新图标_256.png")))
         
         # 主垂直布局
@@ -81,7 +81,7 @@ class Ui_Copyright(QWidget):
         card_vbox.addWidget(subtitle)
         
         # 应用名称
-        app_name = QLabel("BoC Systems")
+        app_name = QLabel("BGI Brainiverse Studio")
         app_name.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         app_name.setStyleSheet(
             "font-size: 22pt; font-weight: bold; "
@@ -139,7 +139,7 @@ class Ui_Copyright(QWidget):
 
     def retranslateUi(self, Copyright):
         _translate = QtCore.QCoreApplication.translate
-        Copyright.setWindowTitle(_translate("workline", "BoC Systems - 版权信息"))
+        Copyright.setWindowTitle(_translate("workline", "BGI Brainiverse Studio - 版权信息"))
 
 
 if __name__ == "__main__":

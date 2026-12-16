@@ -216,7 +216,7 @@ class Ui_CreateNewProject(QMainWindow):
         content_vbox.setContentsMargins(40, 28, 40, 28)
         content_vbox.setSpacing(0)
 
-        page_title = QtWidgets.QLabel("BoC Systems")
+        page_title = QtWidgets.QLabel("BGI Brainiverse Studio")
         page_title.setStyleSheet(
             "font-size: 16pt; font-weight: bold; color: #1a2035; background: transparent;"
         )
@@ -776,7 +776,7 @@ class Ui_CreateNewProject(QMainWindow):
 
     def retranslateUi(self, CreateNewProject):
         _tr = QtCore.QCoreApplication.translate
-        CreateNewProject.setWindowTitle(_tr("workline", "BoC Systems"))
+        CreateNewProject.setWindowTitle(_tr("workline", "BGI Brainiverse Studio"))
         self.label.setText(_tr("CreateNewProject", "项目名称"))
         self.label_2.setText(_tr("CreateNewProject", "原始数据路径"))
         self.label_3.setText(_tr("CreateNewProject", "输出文件夹路径"))

@@ -1,6 +1,6 @@
 # User manual
 
-Workflow guide for BoC Systems. The interface is bilingual (English / Chinese); this document uses
+Workflow guide for BGI Brainiverse Studio. The interface is bilingual (English / Chinese); this document uses
 the English labels. Behaviour and parameters are the same in both languages.
 
 Two ways to work:

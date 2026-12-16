@@ -1981,7 +1981,7 @@ class Ui_workline(QMainWindow):
 
     def retranslateUi(self, workline):
         _translate = QtCore.QCoreApplication.translate
-        workline.setWindowTitle(_translate("workline", "BoC Systems"))
+        workline.setWindowTitle(_translate("workline", "BGI Brainiverse Studio"))
         self.label_src_1.setText(_translate("workline", "参数设置"))
         self.label_src_2.setText(_translate("workline", "采样率 (Hz)"))
         self.lineEdit_src_1.setText(_translate("workline", "20000"))

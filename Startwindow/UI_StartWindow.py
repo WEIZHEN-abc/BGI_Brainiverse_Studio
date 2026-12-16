@@ -253,7 +253,7 @@ class Ui_MainWindow(QMainWindow):
         content_vbox.addSpacing(14)
 
         # app name
-        app_name = QtWidgets.QLabel("BoC Systems")
+        app_name = QtWidgets.QLabel("BGI Brainiverse Studio")
         app_name.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         app_name.setStyleSheet(
             "font-size: 26pt; font-weight: bold; color: #1a1a2e; background: transparent;"
@@ -329,7 +329,7 @@ class Ui_MainWindow(QMainWindow):
 
     def retranslateUi(self, MainWindow):
         _tr = QtCore.QCoreApplication.translate
-        MainWindow.setWindowTitle(_tr("MainWindow", "BoC Systems"))
+        MainWindow.setWindowTitle(_tr("MainWindow", "BGI Brainiverse Studio"))
 
     # ── slot handlers ─────────────────────────────────────────────────────
 

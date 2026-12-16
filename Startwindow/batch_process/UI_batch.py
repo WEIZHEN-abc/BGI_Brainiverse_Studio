@@ -101,7 +101,7 @@ class Ui_BatchWindow(QMainWindow):
         child.move(top_left)
 
     def setupUi(self):
-        self.setWindowTitle("BoC Systems")
+        self.setWindowTitle("BGI Brainiverse Studio")
         self.setWindowIcon(QtGui.QIcon(_pic_path("新图标_256.png")))
         self.resize(960, 720)
         self.setMinimumSize(800, 520)
@@ -261,7 +261,7 @@ class Ui_BatchWindow(QMainWindow):
         left_vbox.setContentsMargins(40, 28, 40, 28)
         left_vbox.setSpacing(0)
 
-        page_title = QLabel("BoC Systems")
+        page_title = QLabel("BGI Brainiverse Studio")
         page_title.setStyleSheet(
             "font-size: 16pt; font-weight: bold; color: #1a2035; background: transparent;"
         )

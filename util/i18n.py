@@ -22,8 +22,8 @@ ZH = "zh"
 EN = "en"
 
 # 专有名词/品牌名：任何语言下都原样显示，不查词典、不套模板。
-# 由来：'{}s'→'{}秒' 时长模板曾把品牌名 "BoC Systems" 误译成 "BoC System秒"。
-PROTECTED_TERMS = {"BoC Systems"}
+# 由来：'{}s'→'{}秒' 时长模板曾把品牌名 "BoC Systems" 误译成 "BoC System秒"（品牌已改为 BGI Brainiverse Studio）。
+PROTECTED_TERMS = {"BGI Brainiverse Studio"}
 
 # (英文, 中文) 对照表
 _PAIRS = [
@@ -323,7 +323,7 @@ _PAIRS = [
     # ===== 入口 / 版权窗口 / 工具 =====
     ('Application Error', '程序错误'),
     ('The application encountered an error and has stopped:', '程序遇到错误，已停止运行：'),
-    ('BoC Systems - Copyright', 'BoC Systems - 版权信息'),
+    ('BGI Brainiverse Studio - Copyright', 'BGI Brainiverse Studio - 版权信息'),
     ("Acknowledgements: This software uses the <a href='https://github.com/SpikeInterface/spikeinterface' style='color: #19c5ab; text-decoration: none; font-weight: 600;'>spikeinterface</a> open-source package for data analysis", "致谢：本软件使用 <a href='https://github.com/SpikeInterface/spikeinterface' style='color: #19c5ab; text-decoration: none; font-weight: 600;'>spikeinterface</a> 开源包进行数据分析"),
     ('{} does not exist, creation failed', '{}不存在，创建失败'),
     ('{} already exists, creation failed', '{}已经存在，创建失败'),
@@ -651,7 +651,7 @@ def _compile_template(template, numeric=False):
 
     numeric=True 时占位只匹配数字（可含 . , : ，如 "300"、"12.5"），
     用于时长类模板；避免贪婪的 (.+?)s 把任何以 s 结尾的普通文本
-    （如品牌名 "BoC Systems"）误判为时长（曾译成 "BoC System秒"）。
+    （如品牌名 "BoC Systems" ——后改名为 BGI Brainiverse Studio）误判为时长（曾译成 "BoC System秒"）。
     """
     ph = r"([\d.,:]+?)" if numeric else "(.+?)"
     parts = [re.escape(p) for p in template.split("{}")]

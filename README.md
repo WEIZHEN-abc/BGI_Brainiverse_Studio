@@ -1,10 +1,10 @@
-# BoC Systems
+# BGI Brainiverse Studio
 
 **Open-source desktop application for offline analysis of multichannel extracellular electrophysiology (MEA) recordings** — data conversion, visualization, spike sorting, curation and post-processing in a single GUI pipeline.
 
-BoC Systems (developed as *brainiverse*) is a standalone, cross-platform (Windows / Linux) tool for multi-electrode-array and other high-channel-count recordings. It targets retina / neural-tissue datasets recorded with BGI, 3Brain BioCAM, Multi Channel Systems (MCS) and Maxwell platforms, and takes them from raw vendor files to curated, analyzable spike trains.
+BGI Brainiverse Studio (developed as *brainiverse*) is a standalone, cross-platform (Windows / Linux) tool for multi-electrode-array and other high-channel-count recordings. It targets retina / neural-tissue datasets recorded with BGI, 3Brain BioCAM, Multi Channel Systems (MCS) and Maxwell platforms, and takes them from raw vendor files to curated, analyzable spike trains.
 
-BoC Systems (*Brain-on-Chip Systems*) is developed by the **Brain-on-Chip team (华大智惠脑) at BGI Group** and released as open source under the MIT License.
+BGI Brainiverse Studio is developed by the **Brain-on-Chip team (华大智惠脑) at BGI Group** and released as open source under the MIT License.
 
 ## 1. Introduction
 
@@ -122,7 +122,7 @@ Batch mode stops after sorting — open the resulting project folder in GUI mode
 
 ## Authors
 
-BoC Systems is developed and maintained by the Brain-on-Chip (华大智惠脑) team of
+BGI Brainiverse Studio is developed and maintained by the Brain-on-Chip (华大智惠脑) team of
 Shenzhen BGI Lingshu Technology Co., Ltd. (深圳华大灵枢科技有限公司), a BGI Group company:
 
 - Zhen Wei (卫桢)
