@@ -4,7 +4,7 @@
 
 BGI Brainiverse Studio (developed as *brainiverse*) is a standalone, cross-platform (Windows / Linux) tool for multi-electrode-array and other high-channel-count recordings. It targets retina / neural-tissue datasets recorded with BGI, 3Brain BioCAM, Multi Channel Systems (MCS) and Maxwell platforms, and takes them from raw vendor files to curated, analyzable spike trains.
 
-BGI Brainiverse Studio is developed by the **Brain-on-Chip team (华大智惠脑) at BGI Group** and released as open source under the MIT License.
+BGI Brainiverse Studio is developed by the **Brain-on-Chip team (华大智惠脑) at BGI Group** and released as open source under the GNU General Public License v3.0 (GPL-3.0).
 
 ## 1. Introduction
 
@@ -131,11 +131,15 @@ Shenzhen BGI Lingshu Technology Co., Ltd. (深圳华大灵枢科技有限公司)
 
 The software serves the team's 256-channel brain-on-chip / MEA acquisition and analysis pipeline.
 
-The MIT License grants no rights to the BGI name, the 华大智惠脑 name or the project logo, which remain trademarks of BGI Group. Forks and derivative works are welcome, but they are not affiliated with, sponsored by, or endorsed by the team or BGI Group.
+The GPL-3.0 license grants no rights to the BGI name, the 华大智惠脑 name or the project logo, which remain trademarks of BGI Group. Forks and derivative works are welcome, but they are not affiliated with, sponsored by, or endorsed by the team or BGI Group.
 
 ## License
 
-This project is released under the **MIT License** — see [LICENSE](LICENSE).
+This project is released under the **GNU General Public License v3.0 (GPL-3.0)** — see [LICENSE](LICENSE).
+
+Copyright (c) 2026 Shenzhen BGI Lingshu Technology Co., Ltd. (BGI Group).
+
+You may use, modify and redistribute this software, including for commercial purposes, provided that derivative works are distributed under the same license and the complete corresponding source code is made available as required by the GPL.
 
 Third-party components and their licenses:
 
@@ -145,5 +149,7 @@ Third-party components and their licenses:
 | spikeinterface, probeinterface | MIT |
 | numpy, scipy, h5py | BSD |
 | neo, quantities, elephant, pynwb, hdmf | BSD-3-Clause |
+
+The project as a whole is distributed under GPL-3.0; each third-party component remains under its own license listed above.
 
 Qt is used as a dynamically loaded system library; the *onedir* packaging keeps the Qt shared libraries replaceable, as required by the LGPL.
