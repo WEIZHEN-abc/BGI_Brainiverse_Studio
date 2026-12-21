@@ -1,5 +1,7 @@
 # User manual
 
+[简体中文](../zh/user-manual.md) | [English](user-manual.md)
+
 Workflow guide for BGI Brainiverse Studio. The interface is bilingual (English / Chinese); this document uses
 the English labels. Behaviour and parameters are the same in both languages.
 
@@ -142,7 +144,7 @@ progress, elapsed time, job ID) with **Follow Current Task**, **Show Log**, **St
 batch job.
 
 Each task is driven by a plain-text configuration file; fill in its path and click the matching
-button. Templates are in [`util/batch_txt/`](../util/batch_txt/) and are also printed in the appendix
+button. Templates are in [`util/batch_txt/`](../../util/batch_txt/) and are also printed in the appendix
 of the PDF manual.
 
 | Step | Task | Configuration file | Required |

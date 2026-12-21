@@ -107,6 +107,15 @@ class Ui_Copyright(QWidget):
         )
         team_label.setWordWrap(True)
         card_vbox.addWidget(team_label)
+
+        # 开源许可声明（GPLv3：交互界面需展示 Appropriate Legal Notices）
+        license_label = QLabel(tr("Free software under GNU GPL v3.0 — no warranty; see LICENSE"))
+        license_label.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
+        license_label.setStyleSheet(
+            "font-size: 9pt; color: #718096; margin: 0 0 6px 0;"
+        )
+        license_label.setWordWrap(True)
+        card_vbox.addWidget(license_label)
         
         # 分隔线
         separator = QFrame()

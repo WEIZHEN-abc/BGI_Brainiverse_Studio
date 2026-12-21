@@ -1,5 +1,7 @@
 # Environment setup
 
+[简体中文](../zh/environment-setup.md) | [English](environment-setup.md)
+
 The packaged application (PyInstaller *onedir*) embeds its own Python runtime and GUI dependencies,
 so **no environment setup is required** for data import / format conversion, trace visualization,
 or the post-processing analysis module.
@@ -12,8 +14,10 @@ Three features are executed through **external conda environments** invoked as s
 | Phy manual curation | `phy2` |
 | NWB export | `neuroconv` |
 
-The application looks for environments by these exact names. If you create them under different
-names, point the application at the correct interpreter in its settings.
+The application looks for environments by these exact names (they are fixed in the code), so
+**create them with the names above**. The conda installation root is auto-detected
+(`CONDA_HOME` / `_CONDA_ROOT` / `CONDA_EXE`, or common install locations); if your installation
+lives elsewhere, point the application to it with one of those environment variables.
 
 ---
 
@@ -87,7 +91,7 @@ part of this repository and is **not** bundled in the binary packages:
 | CPU | Intel Core i5 or equivalent | Intel Core i7 / i9 or equivalent |
 | RAM | 8 GB | 32 GB or more |
 | GPU memory | 8 GB or more | 12 GB or more |
-| OS | Windows / macOS / Ubuntu | Windows / macOS / Ubuntu |
+| OS | Windows / Linux | Windows / Linux |
 
 Notes:
 
@@ -96,5 +100,5 @@ Notes:
 - The three conda environments together occupy roughly **16 GB** of disk space.
 - Format conversion and visualization alone require neither a GPU nor any extra environment.
 
-> The pinned versions above correspond to the software manual for **v2.16.0**. Newer/older versions
+> The pinned versions above correspond to the software manual for **V2.16.4**. Newer/older versions
 > of the third-party packages may work, but the combinations listed here are the tested ones.

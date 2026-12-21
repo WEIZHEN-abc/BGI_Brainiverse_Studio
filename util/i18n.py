@@ -243,6 +243,7 @@ _PAIRS = [
     ('e.g.: Exp_202311_S1', '例如：Exp_202311_S1'),
     ('About This Software', '关于本软件'),
     ('Developed by: Brain-on-Chip team (BGI Group)', '开发机构：华大智惠脑团队（华大集团旗下）'),
+    ('Free software under GNU GPL v3.0 — no warranty; see LICENSE', '本程序为自由软件，依 GNU GPL v3.0 分发，不提供任何担保；许可全文见 LICENSE'),
     # ===== 启动窗口 / 新建项目 / 打开项目 =====
     ('+ Add Input Data', '+ 添加输入数据'),
     ('Browse', '浏览'),
@@ -497,9 +498,9 @@ _PAIRS = [
     ('Clustering', '聚类'),
     ('Spike Detection', 'spike检测'),
     ('Preprocessing', '预处理'),
-    ('Enter Manual Curation', '进入人工核验'),
+    ('Enter Manual Curation', '进入人工矫正'),
     ('Operation failed', '操作失败'),
-    ('Spike sorting algorithm ran successfully!\nYou can now enter the manual curation interface for calibration.', '尖峰分类算法运行成功！ 您可以立即进入人工核验界面进行校准。'),
+    ('Spike sorting algorithm ran successfully!\nYou can now enter the manual curation interface for calibration.', '尖峰分类算法运行成功！ 您可以立即进入人工矫正界面进行校准。'),
     # ===== 数据可视化（UI_postprocessing / STTC 进度） =====
     ('Hierarchical clustering bin size (s)', '层次聚类算法时间箱大小(s)'),
     ('{} channels selected | Avg duration per channel: {}s | Max duration per channel: {}s', '已选择 {} 个通道 | 单个通道平均时长: {}s | 单个通道最大时长: {}s'),

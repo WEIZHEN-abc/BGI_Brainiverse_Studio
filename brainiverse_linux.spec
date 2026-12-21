@@ -1,16 +1,13 @@
 # -*- mode: python ; coding: utf-8 -*-
-r"""Brainiverse 离线软件 PyInstaller 打包配置（Linux）。
+r"""BGI Brainiverse Studio (brainiverse) PyInstaller 打包配置（Linux）。
 
 入口：项目根目录 __init__.py
-环境：conda brainiverse（Python 3.11，PySide6 GUI）
-输出：Linux-pack/（onedir，无控制台窗口）
+环境：Python 3.10 构建环境（PySide6 GUI 栈 + PyInstaller，创建方法见 README 2.2 节）
+输出：dist/brainiverse/（onedir，无控制台窗口）
 
 构建命令（在项目根目录执行）：
-    /tool/miniconda3/envs/brainiverse/bin/python -m PyInstaller \
-        --noconfirm --clean \
-        --distpath dist/Linux-pack \
-        --workpath dist/Linux-pack/build \
-        brainiverse_linux.spec
+    python -m PyInstaller --noconfirm --clean \
+        --distpath dist --workpath build brainiverse_linux.spec
 """
 
 import os
