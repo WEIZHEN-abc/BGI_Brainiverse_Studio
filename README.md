@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="docs/images/logo.png" alt="华大智惠脑 · BGI Brainiverse Studio" width="460">
-</p>
-
 # BGI Brainiverse Studio
 
 [简体中文](README.md) | [English](README.en.md)
