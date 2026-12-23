@@ -10,6 +10,8 @@ BGI Brainiverse Studio (developed as *brainiverse*) is a standalone, cross-platf
 
 BGI Brainiverse Studio is developed by the **Brain-on-Chip team (华大智惠脑) at BGI Group** and released as open source under the GNU General Public License v3.0 (GPL-3.0).
 
+Project website: <https://brainiverse.genomics.cn/>
+
 ## 1. Introduction
 
 | Tab | Function |
@@ -133,7 +135,7 @@ Shenzhen BGI Lingshu Technology Co., Ltd. (深圳华大灵枢科技有限公司)
 - Jianteng Sun (孙健腾)
 - Min Dai (代民)
 
-The software serves the team's 256-channel brain-on-chip / MEA acquisition and analysis pipeline.
+The software serves the team's 256-channel brain-on-chip / MEA acquisition and analysis pipeline; see <https://brainiverse.genomics.cn/> for more information.
 
 The GPL-3.0 license grants no rights to the BGI name, the 华大智惠脑 name or the project logo, which remain trademarks of BGI Group. Forks and derivative works are welcome, but they are not affiliated with, sponsored by, or endorsed by the team or BGI Group.
 

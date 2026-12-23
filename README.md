@@ -10,6 +10,8 @@ BGI Brainiverse Studio（开发代号 *brainiverse*）是一款独立、跨平�
 
 BGI Brainiverse Studio 由 **华大集团（BGI Group）旗下华大智惠脑团队（Brain-on-Chip team）** 开发，以 GNU 通用公共许可证第 3 版（GPL-3.0）开源发布。
 
+项目官网：<https://brainiverse.genomics.cn/>
+
 ## 1. 简介
 
 | 标签页 | 功能 |
@@ -132,7 +134,7 @@ BGI Brainiverse Studio 由深圳华大灵枢科技有限公司（Shenzhen BGI Li
 - 孙健腾（Jianteng Sun）
 - 代民（Min Dai）
 
-本软件服务于团队 256 通道类脑器官 / MEA 采集与分析流程。
+本软件服务于团队 256 通道类脑器官 / MEA 采集与分析流程；更多信息见项目官网 <https://brainiverse.genomics.cn/>。
 
 GPL-3.0 许可不授予使用 BGI 名称、华大智惠脑名称或项目 logo 的任何权利，上述标识仍为华大集团的商标。欢迎 fork 与衍生作品，但它们与本团队或华大集团不属于关联、赞助或背书关系。
 
